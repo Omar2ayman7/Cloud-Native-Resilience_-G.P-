@@ -41,10 +41,7 @@ spec:
                   name: freshcart-config
                   key: GATEWAY_PUBLIC_URL
             - name: PAYMENT_PROVIDER
-              valueFrom:
-                configMapKeyRef:
-                  name: freshcart-config
-                  key: PAYMENT_PROVIDER
+              value: "mock"
             - name: STRIPE_CURRENCY
               valueFrom:
                 configMapKeyRef:
@@ -70,11 +67,13 @@ spec:
                 secretKeyRef:
                   name: freshcart-secrets
                   key: STRIPE_SECRET_KEY
+                  optional: true
             - name: STRIPE_WEBHOOK_SECRET
               valueFrom:
                 secretKeyRef:
                   name: freshcart-secrets
                   key: STRIPE_WEBHOOK_SECRET
+                  optional: true
           resources:
             requests:
               cpu: "100m"
