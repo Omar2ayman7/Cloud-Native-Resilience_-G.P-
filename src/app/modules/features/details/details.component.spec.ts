@@ -1,3 +1,5 @@
+import { provideToastr } from 'ngx-toastr';
+import { provideRouter } from '@angular/router';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { DetailsComponent } from './details.component';
@@ -8,6 +10,7 @@ describe('DetailsComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
+      providers: [provideRouter([]), provideToastr()],
       imports: [DetailsComponent],
     }).compileComponents();
 

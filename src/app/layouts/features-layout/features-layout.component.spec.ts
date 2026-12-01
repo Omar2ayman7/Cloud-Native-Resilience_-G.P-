@@ -1,3 +1,4 @@
+import { provideRouter } from '@angular/router';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { FeaturesLayoutComponent } from './features-layout.component';
@@ -8,6 +9,7 @@ describe('FeaturesLayoutComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
+      providers: [provideRouter([])],
       imports: [FeaturesLayoutComponent],
     }).compileComponents();
 
