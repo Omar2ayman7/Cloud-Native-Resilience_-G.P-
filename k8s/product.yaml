@@ -17,8 +17,8 @@ spec:
     spec:
       containers:
         - name: product
-          image: omaraymane/freshcart-product:latest
-          imagePullPolicy: Always
+          image: ghcr.io/omar2ayman7/freshcart-product:sha-fbafa7ee8eca33063aa26b31378758d4fc3c009a@sha256:a7c2cdeed703e57258369477f481e7df8ff54d13654acbabba1444f5bedf8ba3
+          imagePullPolicy: IfNotPresent
           ports:
             - name: http
               containerPort: 3002
