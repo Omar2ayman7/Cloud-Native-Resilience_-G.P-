@@ -17,8 +17,8 @@ spec:
     spec:
       containers:
         - name: api-gateway
-          image: omaraymane/freshcart-gateway:modified
-          imagePullPolicy: Always
+          image: ghcr.io/omar2ayman7/freshcart-gateway:sha-fbafa7ee8eca33063aa26b31378758d4fc3c009a@sha256:d36a0cd18983fe321a43619e8fa50be82b28a67509fe1f69a43553f74c39c16c
+          imagePullPolicy: IfNotPresent
           ports:
             - name: http
               containerPort: 3000
