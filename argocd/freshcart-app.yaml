@@ -16,3 +16,27 @@ spec:
   destination:
     server: https://kubernetes.default.svc
     namespace: freshcart
+
+  ignoreDifferences:
+    - group: apps
+      kind: Deployment
+      namespace: freshcart
+      jsonPointers:
+        - /spec/replicas
+
+  syncPolicy:
+    automated:
+      enabled: true
+      selfHeal: true
+      prune: false
+      allowEmpty: false
+
+    syncOptions:
+      - RespectIgnoreDifferences=true
+
+    retry:
+      limit: 3
+      backoff:
+        duration: 10s
+        factor: 2
+        maxDuration: 1m
