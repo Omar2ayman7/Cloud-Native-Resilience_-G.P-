@@ -63,7 +63,12 @@ function makeProxy(name, target, prefixes) {
   });
 }
 
-app.get('/health', (_req, res) => res.json({ status: 'ok', service: 'api-gateway' }));
+app.get('/health', (_req, res) => res.json({
+  status: 'ok',
+  service: 'api-gateway',
+  version: '2.0'
+}));
+
 
 app.use(makeProxy(
   'auth-service',
