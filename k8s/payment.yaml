@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: payment
-          image: ghcr.io/omar2ayman7/freshcart-payment:sha-a28b160fcafd5ef01c657a272d03a3fad3eab16a@sha256:e68bff0f4394b763f3f928cc5d262bef2f937f87e443357b9b107f65ee556ab8
+          image: ghcr.io/omar2ayman7/freshcart-payment:sha-67bcdd782bad0d5de05080a3425a6d1aaf266aae@sha256:13734382943566f8c82b8d91e32d19847aacbcf3327826b7dc5444c5bdf75226
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
