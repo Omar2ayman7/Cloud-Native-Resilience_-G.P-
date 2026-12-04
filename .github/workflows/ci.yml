@@ -4,6 +4,12 @@ on:
   pull_request:
   push:
     branches: [main]
+    paths-ignore:
+      - 'k8s/**'
+      - 'deploy/**'
+      - 'argocd/**'
+      - 'docs/**'
+      - '**.md'
   workflow_dispatch:
 
 permissions:
@@ -151,3 +157,74 @@ jobs:
           test "$FRONTEND_RESULT" = success
           test "$BACKEND_RESULT" = success
           test "$IMAGES_RESULT" = success
+  validate-gitops:
+    name: Validate deployment scripts
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check Bash syntax
+        run: |
+          bash -n .github/scripts/resolve-ghcr-release.sh
+          bash -n .github/scripts/update-k8s-images.sh
+          bash -n .github/scripts/promote-release.sh
+
+      - name: Test manifest update in a temporary directory
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+
+          command -v jq
+          test -f deploy/release.json
+
+          project="$PWD"
+          test_dir="$(mktemp -d)"
+          trap 'rm -rf -- "$test_dir"' EXIT
+
+          mkdir -p "$test_dir/k8s"
+
+          for service in frontend gateway auth product cart order payment; do
+            cp "k8s/$service.yaml" "$test_dir/k8s/"
+          done
+
+          cd "$test_dir"
+
+          bash "$project/.github/scripts/update-k8s-images.sh" \
+            "$project/deploy/release.json"
+
+          jq -e '.images | length == 7' deploy/release.json
+
+  promote:
+    name: Promote tested images to Git
+    needs: [complete, validate-gitops]
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+
+      - name: Check required tools
+        run: |
+          command -v curl
+          command -v jq
+          command -v sha256sum
+
+      - name: Resolve and verify all seven image digests
+        run: |
+          bash .github/scripts/resolve-ghcr-release.sh \
+            "$GITHUB_REPOSITORY_OWNER" \
+            "$GITHUB_SHA" \
+            "$RUNNER_TEMP/ghcr-release.json"
+
+      - name: Update manifests and push the release
+        run: |
+          bash .github/scripts/promote-release.sh \
+            "$RUNNER_TEMP/ghcr-release.json"
