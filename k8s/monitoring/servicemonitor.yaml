@@ -1,0 +1,24 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: freshcart-services-monitor
+  namespace: monitoring
+spec:
+  namespaceSelector:
+    matchNames:
+      - freshcart
+  selector:
+    matchExpressions:
+      - key: app
+        operator: In
+        values:
+          - api-gateway
+          - auth-service
+          - product-service
+          - cart-service
+          - order-service
+          - payment-service
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s
