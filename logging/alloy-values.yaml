@@ -1,0 +1,83 @@
+controller:
+  type: deployment
+  replicas: 1
+
+crds:
+  create: false
+
+serviceAccount:
+  create: true
+
+rbac:
+  create: true
+  namespaces:
+    - freshcart
+  rules:
+    - apiGroups: [""]
+      resources: ["pods"]
+      verbs: ["get", "list", "watch"]
+    - apiGroups: [""]
+      resources: ["pods/log"]
+      verbs: ["get"]
+  clusterRules: []
+
+alloy:
+  enableReporting: false
+
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+  configMap:
+    create: true
+    content: |
+      logging {
+        level = "info"
+      }
+
+      discovery.kubernetes "freshcart" {
+        role = "pod"
+
+        namespaces {
+          names = ["freshcart"]
+        }
+      }
+
+      discovery.relabel "freshcart_logs" {
+        targets = discovery.kubernetes.freshcart.targets
+
+        rule {
+          source_labels = ["__meta_kubernetes_namespace"]
+          target_label  = "namespace"
+        }
+
+        rule {
+          source_labels = ["__meta_kubernetes_pod_name"]
+          target_label  = "pod"
+        }
+
+        rule {
+          source_labels = ["__meta_kubernetes_pod_container_name"]
+          target_label  = "container"
+        }
+
+        rule {
+          target_label = "job"
+          replacement  = "freshcart"
+        }
+      }
+
+      loki.source.kubernetes "freshcart_logs" {
+        targets    = discovery.relabel.freshcart_logs.output
+        forward_to = [loki.write.local.receiver]
+      }
+
+      loki.write "local" {
+        endpoint {
+          url = "http://loki-gateway.logging.svc.cluster.local/loki/api/v1/push"
+        }
+      }
