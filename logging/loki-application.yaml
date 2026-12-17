@@ -1,0 +1,30 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+
+metadata:
+  name: loki
+  namespace: argocd
+
+spec:
+  project: default
+
+  sources:
+    - repoURL: https://grafana-community.github.io/helm-charts
+      chart: loki
+      targetRevision: "21.6.5"
+      helm:
+        releaseName: loki
+        valueFiles:
+          - $values/logging/loki-values.yaml
+
+    - repoURL: https://github.com/Omar2ayman7/Cloud-Native-Resilience_-G.P-.git
+      targetRevision: feat/logging
+      ref: values
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: logging
+
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
