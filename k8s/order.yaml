@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: order
-          image: ghcr.io/omar2ayman7/freshcart-order:sha-fd8f3e0e55e7bb2b3f81f1beecf0cc026a6d0529@sha256:9ec2b37caa3df525a7ffeb289a3d804dbaf07ccc38a0e6565491eba5f9a1a2e4
+          image: ghcr.io/omar2ayman7/freshcart-order:sha-52a76ce6106357b24ac36cd97a4e07323120409b@sha256:80c63e28f32ca0f31dd24b67850618155951876d4f04fdc762b9229b469d090d
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
