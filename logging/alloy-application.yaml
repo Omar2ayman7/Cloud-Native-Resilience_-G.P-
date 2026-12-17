@@ -16,7 +16,7 @@ spec:
           - $values/logging/alloy-values.yaml
 
     - repoURL: https://github.com/Omar2ayman7/Cloud-Native-Resilience_-G.P-.git
-      targetRevision: feat/logging
+      targetRevision: main
       ref: values
 
   destination:
@@ -24,5 +24,8 @@ spec:
     namespace: logging
 
   syncPolicy:
+    automated:
+      selfHeal: true
+      prune: false
     syncOptions:
       - CreateNamespace=true
