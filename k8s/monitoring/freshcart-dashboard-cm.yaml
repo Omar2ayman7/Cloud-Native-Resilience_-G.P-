@@ -1,0 +1,52 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: freshcart-grafana-dashboard
+  namespace: monitoring
+  labels:
+    grafana_dashboard: "1"
+data:
+  freshcart-overview.json: |
+    {
+      "title": "FreshCart Microservices Overview",
+      "uid": "freshcart-overview",
+      "schemaVersion": 38,
+      "refresh": "10s",
+      "panels": [
+        {
+          "id": 1,
+          "type": "stat",
+          "title": "Services Status (UP / DOWN)",
+          "gridPos": { "h": 6, "w": 24, "x": 0, "y": 0 },
+          "targets": [{ "expr": "up{namespace=\"freshcart\"}", "legendFormat": "{{service}}" }],
+          "fieldConfig": {
+            "defaults": {
+              "mappings": [
+                { "type": "value", "options": { "0": { "text": "DOWN", "color": "red" }, "1": { "text": "UP", "color": "green" } } }
+              ]
+            }
+          }
+        },
+        {
+          "id": 2,
+          "type": "timeseries",
+          "title": "HTTP Requests / sec (RPS)",
+          "gridPos": { "h": 8, "w": 12, "x": 0, "y": 6 },
+          "targets": [{ "expr": "sum by (service) (rate(http_requests_total{namespace=\"freshcart\"}[1m]))", "legendFormat": "{{service}}" }]
+        },
+        {
+          "id": 3,
+          "type": "timeseries",
+          "title": "P95 Response Time (Latency in sec)",
+          "gridPos": { "h": 8, "w": 12, "x": 12, "y": 6 },
+          "targets": [{ "expr": "histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket{namespace=\"freshcart\"}[2m])) by (le, service))", "legendFormat": "{{service}}" }]
+        },
+        {
+          "id": 4,
+          "type": "timeseries",
+          "title": "5xx Error Rate (%)",
+          "gridPos": { "h": 8, "w": 24, "x": 0, "y": 14 },
+          "targets": [{ "expr": "100 * sum(rate(http_requests_total{namespace=\"freshcart\", status_code=~\"5..\"}[2m])) / sum(rate(http_requests_total{namespace=\"freshcart\"}[2m]))", "legendFormat": "5xx Error %" }]
+        }
+      ]
+    }
