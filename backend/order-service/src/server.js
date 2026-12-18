@@ -1,6 +1,9 @@
-import express from 'express';import{env}from'./config/env.js';import orderRoutes from './routes/orderRoutes.js';const app=express();app.use(express.json());app.get('/health',(_q,r)=>r.json({status:'ok',service:'order-service'}));app.use('/api/v1/orders',orderRoutes);app.use((req,res)=>res.status(404).json({message:`Route not found: ${req.method} ${req.originalUrl}`}));app.use((err,_req,res,_next)=>{console.error(err);res.status(err.statusCode||500).json({status:'fail',message:err.message||'Internal server error'});});app.listen(env.port,()=>console.log(`Order Service listening on http://localhost:${env.port}`));
+import express from 'express';
+import { env } from './config/env.js';
+import orderRoutes from './routes/orderRoutes.js';
 import client from 'prom-client';
 
+const app = express();
 // --- Prometheus Metrics ---
 const register = new client.Registry();
 client.collectDefaultMetrics({ register });
@@ -37,3 +40,16 @@ app.get('/metrics', async (_req, res) => {
   res.end(await register.metrics());
 });
 // --------------------------
+
+app.use(express.json());
+app.get('/health', (_req, res) => res.json({ status: 'ok', service: 'order-service' }));
+app.use('/api/v1/orders', orderRoutes);
+
+app.use((req, res) => {
+  res.status(404).json({ message: `Route not found: ${req.method} ${req.originalUrl}` });
+});
+app.use((err, _req, res, _next) => {
+  console.error(err);
+  res.status(err.statusCode || 500).json({ status: 'fail', message: err.message || 'Internal server error' });
+});
+app.listen(env.port, () => console.log(`Order Service listening on http://localhost:${env.port}`));

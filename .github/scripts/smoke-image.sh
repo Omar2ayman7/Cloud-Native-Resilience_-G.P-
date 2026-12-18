@@ -47,6 +47,27 @@ else
   grep -qi '<app-root' /tmp/ci-smoke-response
 fi
 
+
+# Every backend must expose metrics and record a completed health request.
+# This catches metrics handlers placed behind 404 or normal route handlers.
+if [ "$HEALTH_PATH" = /health ]; then
+  curl --fail --silent --show-error --max-time 5 \
+    http://127.0.0.1:18080/health -o /dev/null
+  curl --fail --silent --show-error --max-time 5 \
+    http://127.0.0.1:18080/metrics -o /tmp/ci-smoke-metrics
+  for metric in http_requests_total http_request_duration_seconds_count; do
+    awk -v metric="$metric" '
+      index($0, metric "{") == 1 &&
+      /method="GET"/ && /route="\/health"/ && /status_code="200"/ &&
+      $NF + 0 > 0 { found = 1 }
+      END { exit !found }
+    ' /tmp/ci-smoke-metrics || {
+      echo "Missing positive $metric sample for GET /health."
+      exit 1
+    }
+  done
+fi
+
 # Regression check for the CORS issue observed during the local trial.
 if [ "$SERVICE_PORT" = 3000 ]; then
   curl --fail --silent --show-error --max-time 5 -X OPTIONS \
