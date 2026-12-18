@@ -13,11 +13,11 @@ spec:
         operator: In
         values:
           - api-gateway
-          - auth-service
-          - product-service
-          - cart-service
-          - order-service
-          - payment-service
+          - auth
+          - product
+          - cart
+          - order
+          - payment
   endpoints:
     - port: http
       path: /metrics
