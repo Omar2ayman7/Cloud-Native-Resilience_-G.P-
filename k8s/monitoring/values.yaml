@@ -1,3 +1,30 @@
 prometheus:
   prometheusSpec:
     serviceMonitorSelectorNilUsesHelmValues: false
+
+alertmanager:
+  alertmanagerSpec:
+    secrets:
+      - discord-webhook
+
+  config:
+    route:
+      receiver: "null"
+      group_by:
+        - namespace
+        - alertname
+        - service
+      group_wait: 10s
+      group_interval: 1m
+      repeat_interval: 4h
+      routes:
+        - receiver: discord
+          matchers:
+            - 'alertname=~"FreshCart.*"'
+
+    receivers:
+      - name: "null"
+      - name: discord
+        discord_configs:
+          - webhook_url_file: /etc/alertmanager/secrets/discord-webhook/webhook-url
+            send_resolved: true
