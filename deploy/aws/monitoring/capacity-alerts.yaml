@@ -1,0 +1,77 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: freshcart-capacity
+  namespace: monitoring
+  labels:
+    release: monitoring
+spec:
+  groups:
+  - name: freshcart.capacity
+    rules:
+    - alert: FreshCartTargetAbsent
+      expr: absent(up{namespace="freshcart",service="api-gateway"})
+      for: 2m
+      labels:
+        severity: critical
+        service: api-gateway
+      annotations:
+        summary: 'Prometheus target missing: api-gateway'
+    - alert: FreshCartTargetAbsent
+      expr: absent(up{namespace="freshcart",service="auth-service"})
+      for: 2m
+      labels:
+        severity: critical
+        service: auth-service
+      annotations:
+        summary: 'Prometheus target missing: auth-service'
+    - alert: FreshCartTargetAbsent
+      expr: absent(up{namespace="freshcart",service="product-service"})
+      for: 2m
+      labels:
+        severity: critical
+        service: product-service
+      annotations:
+        summary: 'Prometheus target missing: product-service'
+    - alert: FreshCartTargetAbsent
+      expr: absent(up{namespace="freshcart",service="cart-service"})
+      for: 2m
+      labels:
+        severity: critical
+        service: cart-service
+      annotations:
+        summary: 'Prometheus target missing: cart-service'
+    - alert: FreshCartTargetAbsent
+      expr: absent(up{namespace="freshcart",service="order-service"})
+      for: 2m
+      labels:
+        severity: critical
+        service: order-service
+      annotations:
+        summary: 'Prometheus target missing: order-service'
+    - alert: FreshCartTargetAbsent
+      expr: absent(up{namespace="freshcart",service="payment-service"})
+      for: 2m
+      labels:
+        severity: critical
+        service: payment-service
+      annotations:
+        summary: 'Prometheus target missing: payment-service'
+    - alert: FreshCartDiskSpaceLow
+      expr: node_filesystem_avail_bytes{mountpoint=~"/|/srv/freshcart",fstype!~"tmpfs|overlay"}
+        / node_filesystem_size_bytes{mountpoint=~"/|/srv/freshcart",fstype!~"tmpfs|overlay"}
+        < 0.20
+      for: 5m
+      labels:
+        severity: warning
+      annotations:
+        summary: FreshCart filesystem has less than 20% free space
+    - alert: FreshCartDiskInodesLow
+      expr: node_filesystem_files_free{mountpoint=~"/|/srv/freshcart",fstype!~"tmpfs|overlay"}
+        / node_filesystem_files{mountpoint=~"/|/srv/freshcart",fstype!~"tmpfs|overlay"}
+        < 0.10
+      for: 5m
+      labels:
+        severity: warning
+      annotations:
+        summary: FreshCart filesystem has less than 10% free inodes

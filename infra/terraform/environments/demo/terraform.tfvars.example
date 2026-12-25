@@ -1,0 +1,13 @@
+# Copy to terraform.tfvars; replace every REPLACE value. Do not commit actual inputs.
+aws_account_id = "REPLACE_WITH_12_DIGITS"
+deployment_role_arn = "arn:aws:iam::REPLACE_ACCOUNT_ID:role/REPLACE_DEPLOYMENT_ROLE"
+operator_principal_arns = [
+  "arn:aws:iam::REPLACE_ACCOUNT_ID:role/REPLACE_YASSER_FEDERATED_ROLE",
+  "arn:aws:iam::REPLACE_ACCOUNT_ID:role/REPLACE_KHALED_FEDERATED_ROLE"
+]
+notification_emails = ["REPLACE_NOTIFICATION_EMAIL"]
+certbot_email = "REPLACE_CERTBOT_EMAIL"
+trial_start = "REPLACE_UTC_RFC3339"
+trial_end = "REPLACE_UTC_RFC3339"
+ubuntu_ami_id = "REPLACE_PINNED_UBUNTU_24_04_AMI"
+domain_name = "freshcart-store.duckdns.org"
