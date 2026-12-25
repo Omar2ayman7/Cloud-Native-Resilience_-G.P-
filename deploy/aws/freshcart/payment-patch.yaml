@@ -1,0 +1,15 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payment-deployment
+  namespace: freshcart
+spec:
+  template:
+    spec:
+      containers:
+      - name: payment
+        env:
+        - name: STRIPE_SECRET_KEY
+          $patch: delete
+        - name: STRIPE_WEBHOOK_SECRET
+          $patch: delete

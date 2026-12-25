@@ -1,0 +1,45 @@
+# One-node trial: Prometheus/Grafana history is deliberately ephemeral.
+# Dashboards and datasource provisioning are in Git. Loki alone retains logs.
+prometheus:
+  prometheusSpec:
+    retention: 12h
+    retentionSize: 1GB
+    storageSpec: {}
+    resources:
+      requests: {cpu: 200m, memory: 512Mi}
+      limits: {cpu: 600m, memory: 1536Mi}
+    externalLabels: {environment: freshcart-demo}
+alertmanager:
+  alertmanagerSpec:
+    storage: {}
+    resources:
+      requests: {cpu: 25m, memory: 64Mi}
+      limits: {cpu: 100m, memory: 192Mi}
+grafana:
+  persistence: {enabled: false}
+  service: {type: ClusterIP}
+  ingress: {enabled: false}
+  resources:
+    requests: {cpu: 50m, memory: 128Mi}
+    limits: {cpu: 200m, memory: 384Mi}
+  sidecar:
+    resources:
+      requests: {cpu: 10m, memory: 32Mi}
+      limits: {cpu: 50m, memory: 96Mi}
+prometheusOperator:
+  resources:
+    requests: {cpu: 50m, memory: 128Mi}
+    limits: {cpu: 200m, memory: 384Mi}
+kube-state-metrics:
+  resources:
+    requests: {cpu: 25m, memory: 64Mi}
+    limits: {cpu: 100m, memory: 192Mi}
+prometheus-node-exporter:
+  resources:
+    requests: {cpu: 20m, memory: 32Mi}
+    limits: {cpu: 100m, memory: 96Mi}
+# K3s embeds these components; no separate kubeadm-style endpoints exist.
+kubeEtcd: {enabled: false}
+kubeControllerManager: {enabled: false}
+kubeScheduler: {enabled: false}
+kubeProxy: {enabled: false}

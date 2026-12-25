@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: freshcart-config
+  namespace: freshcart
+data:
+  FRONTEND_ORIGIN: https://freshcart-store.duckdns.org
+  GATEWAY_PUBLIC_URL: https://freshcart-store.duckdns.org
+  PAYMENT_PROVIDER: mock

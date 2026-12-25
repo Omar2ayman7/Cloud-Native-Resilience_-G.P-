@@ -1,0 +1,5 @@
+bucket = "REPLACE_WITH_BOOTSTRAP_STATE_BUCKET"
+# Backend authentication is separate from provider authentication.
+assume_role = {
+  role_arn = "arn:aws:iam::REPLACE_ACCOUNT_ID:role/REPLACE_DEPLOYMENT_ROLE"
+}

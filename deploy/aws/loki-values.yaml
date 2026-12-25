@@ -1,0 +1,10 @@
+# K3s local-path data is on the retained 12 GiB encrypted volume.
+singleBinary:
+  persistence:
+    storageClass: local-path
+    size: 5Gi
+    enableStatefulSetAutoDeletePVC: false
+gateway:
+  resources:
+    requests: {cpu: 20m, memory: 32Mi}
+    limits: {cpu: 100m, memory: 128Mi}
