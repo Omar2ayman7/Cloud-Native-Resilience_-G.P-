@@ -16,6 +16,8 @@ alertmanager:
       requests: {cpu: 25m, memory: 64Mi}
       limits: {cpu: 100m, memory: 192Mi}
 grafana:
+  image:
+    tag: "13.4.0"
   persistence: {enabled: false}
   service: {type: ClusterIP}
   ingress: {enabled: false}
