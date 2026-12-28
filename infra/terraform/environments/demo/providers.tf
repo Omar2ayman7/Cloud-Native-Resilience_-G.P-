@@ -1,5 +1,5 @@
 provider "aws" {
-  region              = "eu-central-1"
+  region              = "eu-north-1"
   profile             = "freshcart"
   allowed_account_ids = [var.aws_account_id]
 

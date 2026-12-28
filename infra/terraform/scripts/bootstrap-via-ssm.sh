@@ -18,5 +18,5 @@ git checkout --detach '$revision'
 bash infra/terraform/scripts/bootstrap-node.sh '$volume'
 COMMAND
 jq -n --rawfile command "$work/command.sh" '{commands:[$command],executionTimeout:["1800"]}' >"$work/parameters.json"
-command_id=$(aws ssm send-command --region eu-central-1 --instance-ids "$node" --document-name AWS-RunShellScript --parameters "file://$work/parameters.json" --comment 'FreshCart reviewed pinned bootstrap' --query Command.CommandId --output text)
-printf 'Bootstrap command ID: %s\nInspect with: aws ssm get-command-invocation --region eu-central-1 --command-id %s --instance-id %s\n' "$command_id" "$command_id" "$node"
+command_id=$(aws ssm send-command --region eu-north-1 --instance-ids "$node" --document-name AWS-RunShellScript --parameters "file://$work/parameters.json" --comment 'FreshCart reviewed pinned bootstrap' --query Command.CommandId --output text)
+printf 'Bootstrap command ID: %s\nInspect with: aws ssm get-command-invocation --region eu-north-1 --command-id %s --instance-id %s\n' "$command_id" "$command_id" "$node"

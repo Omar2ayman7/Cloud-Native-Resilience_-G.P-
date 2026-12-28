@@ -1,8 +1,7 @@
 mock_provider "aws" {}
 variables {
-  aws_account_id      = "123456789012"
-  deployment_role_arn = "arn:aws:iam::123456789012:role/test-deployer"
-  state_bucket_name   = "freshcart-tfstate-test-123456789012"
+  aws_account_id    = "123456789012"
+  state_bucket_name = "freshcart-tfstate-test-123456789012"
 }
 run "state_security" {
   command = plan

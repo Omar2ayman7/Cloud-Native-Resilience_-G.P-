@@ -56,7 +56,7 @@ variable "trial_end" {
 }
 variable "ubuntu_ami_id" {
   type        = string
-  description = "Pinned Canonical Ubuntu 24.04 amd64 EBS AMI in eu-central-1; use the documented lookup before planning."
+  description = "Pinned Canonical Ubuntu 24.04 amd64 EBS AMI in eu-north-1; use the documented lookup before planning."
   validation {
     condition     = can(regex("^ami-[0-9a-f]{8,17}$", var.ubuntu_ami_id))
     error_message = "Select a real pinned Ubuntu 24.04 AMI ID."

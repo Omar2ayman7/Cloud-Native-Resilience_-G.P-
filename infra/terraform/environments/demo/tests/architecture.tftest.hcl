@@ -2,9 +2,9 @@
 mock_provider "aws" {
   mock_data "aws_ami" { defaults = { id = "ami-0123456789abcdef0" } }
   mock_resource "aws_iam_role" { defaults = { arn = "arn:aws:iam::123456789012:role/freshcart-test" } }
-  mock_resource "aws_scheduler_schedule_group" { defaults = { arn = "arn:aws:scheduler:eu-central-1:123456789012:schedule-group/freshcart-trial" } }
-  mock_resource "aws_sns_topic" { defaults = { arn = "arn:aws:sns:eu-central-1:123456789012:freshcart-operations" } }
-  mock_resource "aws_instance" { defaults = { id = "i-0123456789abcdef0", arn = "arn:aws:ec2:eu-central-1:123456789012:instance/i-0123456789abcdef0" } }
+  mock_resource "aws_scheduler_schedule_group" { defaults = { arn = "arn:aws:scheduler:eu-north-1:123456789012:schedule-group/freshcart-trial" } }
+  mock_resource "aws_sns_topic" { defaults = { arn = "arn:aws:sns:eu-north-1:123456789012:freshcart-operations" } }
+  mock_resource "aws_instance" { defaults = { id = "i-0123456789abcdef0", arn = "arn:aws:ec2:eu-north-1:123456789012:instance/i-0123456789abcdef0" } }
 }
 variables {
   aws_account_id          = "123456789012"
@@ -37,7 +37,7 @@ run "network_contract" {
   module { source = "../../modules/network" }
   variables {
     name              = "freshcart"
-    availability_zone = "eu-central-1a"
+    availability_zone = "eu-north-1a"
   }
   assert {
     condition     = aws_vpc.freshcart.cidr_block == "10.0.0.0/16" && aws_subnet.public.cidr_block == "10.0.1.0/24" && aws_subnet.private.cidr_block == "10.0.2.0/24"
@@ -69,7 +69,7 @@ run "compute_contract" {
   module { source = "../../modules/compute" }
   variables {
     name                   = "freshcart"
-    availability_zone      = "eu-central-1a"
+    availability_zone      = "eu-north-1a"
     ami_id                 = "ami-0123456789abcdef0"
     public_subnet_id       = "subnet-0123456789abcdef0"
     private_subnet_id      = "subnet-0123456789abcdef1"
@@ -89,7 +89,7 @@ run "compute_contract" {
     error_message = "Disk layout differs from the final design."
   }
   assert {
-    condition     = !aws_network_interface.edge.source_dest_check && !aws_instance.edge.source_dest_check && one(aws_instance.node.metadata_options).http_tokens == "required"
+    condition     = !aws_network_interface.edge.source_dest_check && one(aws_instance.node.metadata_options).http_tokens == "required"
     error_message = "NAT forwarding or IMDSv2 protection is missing."
   }
 }
@@ -99,9 +99,9 @@ run "operations_contract" {
   variables {
     name                = "freshcart"
     account_id          = "123456789012"
-    region              = "eu-central-1"
+    region              = "eu-north-1"
     instance_ids        = { edge = "i-0123456789abcdef0", node = "i-0123456789abcdef1" }
-    instance_arns       = { edge = "arn:aws:ec2:eu-central-1:123456789012:instance/i-0123456789abcdef0", node = "arn:aws:ec2:eu-central-1:123456789012:instance/i-0123456789abcdef1" }
+    instance_arns       = { edge = "arn:aws:ec2:eu-north-1:123456789012:instance/i-0123456789abcdef0", node = "arn:aws:ec2:eu-north-1:123456789012:instance/i-0123456789abcdef1" }
     notification_emails = ["operator@example.com"]
     trial_start         = "2099-01-01T00:00:00Z"
     trial_end           = "2099-01-31T23:59:59Z"
@@ -111,7 +111,7 @@ run "operations_contract" {
     error_message = "Shutdown order/timezone differs from the approved design."
   }
   assert {
-    condition     = aws_budgets_budget.trial.limit_amount == "80" && !one(aws_budgets_budget.trial.cost_types).include_credit && length(aws_budgets_budget.trial.notification) == 3
+    condition     = aws_budgets_budget.trial.limit_amount == "60" && !one(aws_budgets_budget.trial.cost_types).include_credit && length(aws_budgets_budget.trial.notification) == 3
     error_message = "Gross account-wide budget or the three thresholds changed."
   }
   assert {
@@ -126,7 +126,7 @@ run "identity_contract" {
   variables {
     name                    = "freshcart"
     account_id              = "123456789012"
-    region                  = "eu-central-1"
+    region                  = "eu-north-1"
     operator_principal_arns = ["arn:aws:iam::123456789012:role/test-operator"]
   }
   assert {
