@@ -1,3 +1,5 @@
+import { of } from 'rxjs';
+import { CartService } from './services/cart.service';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { CartComponent } from './cart.component';
@@ -8,6 +10,7 @@ describe('CartComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
+      providers: [{ provide: CartService, useValue: { getLoggedCart: () => of({ data: null }) } }],
       imports: [CartComponent],
     }).compileComponents();
 

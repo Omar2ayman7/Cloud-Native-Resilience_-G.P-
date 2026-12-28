@@ -1,3 +1,5 @@
+import { of } from 'rxjs';
+import { ProductDetailsServiceService } from './service/product-details-service.service';
 import { provideToastr } from 'ngx-toastr';
 import { provideRouter } from '@angular/router';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
@@ -10,7 +12,7 @@ describe('DetailsComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      providers: [provideRouter([]), provideToastr()],
+      providers: [{ provide: ProductDetailsServiceService, useValue: { getProductDetails: () => of({ data: null }) } }, provideRouter([]), provideToastr()],
       imports: [DetailsComponent],
     }).compileComponents();
 
