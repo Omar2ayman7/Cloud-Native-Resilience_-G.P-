@@ -1,3 +1,5 @@
+import { of } from 'rxjs';
+import { CategoriesService } from '../../../../core/services/categories/categories.service';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { PopularCategoriesComponent } from './popular-categories.component';
@@ -8,6 +10,7 @@ describe('PopularCategoriesComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
+      providers: [{ provide: CategoriesService, useValue: { getGategories: () => of({ data: [] }) } }],
       imports: [PopularCategoriesComponent],
     }).compileComponents();
 
