@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: ghcr.io/omar2ayman7/freshcart-frontend:sha-3cc55258229a74c5e86853590fb233fee9308ad0@sha256:5047a3e331d88e1fa4486f3ffff4b6f1d7e28d0999d8296363df092f5ccac565
+          image: ghcr.io/omar2ayman7/freshcart-frontend:sha-2712a9b3da6c67dd41900bc2b26cb8d221959039@sha256:1cfd2a0aedc0b2237de7aa240ef4c60190c3853904180a79c3313b64817f328a
           imagePullPolicy: IfNotPresent
           ports:
             - name: http

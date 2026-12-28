@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: api-gateway
-          image: ghcr.io/omar2ayman7/freshcart-gateway:sha-3cc55258229a74c5e86853590fb233fee9308ad0@sha256:1731254f604aba16e9855536e3930c76b0acb1f16279d5afd45c40559b0c38d9
+          image: ghcr.io/omar2ayman7/freshcart-gateway:sha-2712a9b3da6c67dd41900bc2b26cb8d221959039@sha256:05e9721a6f0025ccaacec8a9a9a2c11472c39bf1009fb4836a835af583882351
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
