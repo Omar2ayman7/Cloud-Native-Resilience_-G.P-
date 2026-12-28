@@ -78,7 +78,7 @@ resource "aws_scheduler_schedule" "stop" {
 resource "aws_budgets_budget" "trial" {
   name         = "${var.name}-monthly-gross"
   budget_type  = "COST"
-  limit_amount = "80"
+  limit_amount = "60"
   limit_unit   = "USD"
   time_unit    = "MONTHLY"
   cost_types {
@@ -95,7 +95,7 @@ resource "aws_budgets_budget" "trial" {
     use_blended                = false
   }
   dynamic "notification" {
-    for_each = toset(["40", "64", "80"])
+    for_each = toset(["20", "40", "60"])
     content {
       comparison_operator        = "GREATER_THAN"
       threshold                  = tonumber(notification.value)

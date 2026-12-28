@@ -8,12 +8,5 @@ terraform {
     }
   }
 
-  backend "s3" {
-    bucket       = "freshcart-tfstate-504736348046-omar7-gp"
-    key          = "freshcart/bootstrap/terraform.tfstate"
-    region       = "eu-central-1"
-    profile      = "freshcart"
-    encrypt      = true
-    use_lockfile = true
-  }
+  backend "local" {}
 }

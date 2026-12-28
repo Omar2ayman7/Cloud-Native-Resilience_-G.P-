@@ -10,10 +10,10 @@ trap 'rm -rf -- "$work"' EXIT
 kubectl get namespace freshcart >/dev/null 2>&1 || kubectl create namespace freshcart
 kubectl get namespace monitoring >/dev/null 2>&1 || kubectl create namespace monitoring
 for key in JWT_SECRET SUPABASE_SERVICE_ROLE_KEY; do
-  aws ssm get-parameter --region eu-central-1 --name "/freshcart/demo/$key" --with-decryption --output json | jq -erj '.Parameter.Value' >"$work/$key"
+  aws ssm get-parameter --region eu-north-1 --name "/freshcart/demo/$key" --with-decryption --output json | jq -erj '.Parameter.Value' >"$work/$key"
   test -s "$work/$key"
 done
-aws ssm get-parameter --region eu-central-1 --name /freshcart/demo/DISCORD_WEBHOOK_URL --with-decryption --output json | jq -erj '.Parameter.Value' >"$work/webhook-url"
+aws ssm get-parameter --region eu-north-1 --name /freshcart/demo/DISCORD_WEBHOOK_URL --with-decryption --output json | jq -erj '.Parameter.Value' >"$work/webhook-url"
 test -s "$work/webhook-url"
 # Secret values are sent directly through the tunnel, not printed or persisted as YAML.
 kubectl -n freshcart create secret generic freshcart-secrets --from-file="JWT_SECRET=$work/JWT_SECRET" --from-file="SUPABASE_SERVICE_ROLE_KEY=$work/SUPABASE_SERVICE_ROLE_KEY" --dry-run=client -o yaml | kubectl apply --server-side --field-manager=freshcart-secret-operator -f -

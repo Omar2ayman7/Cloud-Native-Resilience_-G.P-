@@ -13,7 +13,7 @@ command -v jq
 if snap list amazon-ssm-agent >/dev/null 2>&1; then
   snap start amazon-ssm-agent
 else
-  curl --fail --retry 10 --retry-all-errors -o /tmp/ssm.deb https://s3.eu-central-1.amazonaws.com/amazon-ssm-eu-central-1/latest/debian_amd64/amazon-ssm-agent.deb
+  curl --fail --retry 10 --retry-all-errors -o /tmp/ssm.deb https://s3.eu-north-1.amazonaws.com/amazon-ssm-eu-north-1/latest/debian_amd64/amazon-ssm-agent.deb
   dpkg -i /tmp/ssm.deb
   systemctl enable --now amazon-ssm-agent
   rm -f /tmp/ssm.deb

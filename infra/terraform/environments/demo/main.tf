@@ -20,7 +20,7 @@ data "aws_ami" "ubuntu" {
 module "network" {
   source            = "../../modules/network"
   name              = "freshcart"
-  availability_zone = "eu-central-1a"
+  availability_zone = "eu-north-1a"
 }
 module "security" {
   source = "../../modules/security"
@@ -31,13 +31,13 @@ module "identity" {
   source                  = "../../modules/identity"
   name                    = "freshcart"
   account_id              = var.aws_account_id
-  region                  = "eu-central-1"
+  region                  = "eu-north-1"
   operator_principal_arns = var.operator_principal_arns
 }
 module "compute" {
   source                 = "../../modules/compute"
   name                   = "freshcart"
-  availability_zone      = "eu-central-1a"
+  availability_zone      = "eu-north-1a"
   ami_id                 = data.aws_ami.ubuntu.id
   public_subnet_id       = module.network.public_subnet_id
   private_subnet_id      = module.network.private_subnet_id
@@ -54,7 +54,7 @@ module "operations" {
   source              = "../../modules/operations"
   name                = "freshcart"
   account_id          = var.aws_account_id
-  region              = "eu-central-1"
+  region              = "eu-north-1"
   instance_ids        = module.compute.instance_ids
   instance_arns       = module.compute.instance_arns
   notification_emails = var.notification_emails
